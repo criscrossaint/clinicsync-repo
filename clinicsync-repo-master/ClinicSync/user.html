@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Dashboard | Eyesee Clinic</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary sticky-top">
+        <div class="container-fluid">
+            <a class="navbar-brand fw-bold" href="#">Eyesee Clinic - User</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+                <ul class="navbar-nav">
+                    <li class="nav-item"><a class="nav-link" href="#">Profile</a></li>
+                    <li class="nav-item"><a class="nav-link text-light" href="#">Logout</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container my-4">
+        <!-- Welcome -->
+        <div class="mb-4">
+            <h3 class="fw-bold">Welcome, <span class="text-primary">User</span> 👋</h3>
+            <p class="text-muted">Here’s an overview of your account.</p>
+        </div>
+
+        <!-- KPIs -->
+        <div class="row g-4 mb-4">
+            <div class="col-md-3">
+                <div class="card text-center shadow-sm p-3">
+                    <h6>Appointments</h6>
+                    <h3>3</h3>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card text-center shadow-sm p-3">
+                    <h6>Prescriptions</h6>
+                    <h3>2</h3>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card text-center shadow-sm p-3">
+                    <h6>Messages</h6>
+                    <h3>5</h3>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card text-center shadow-sm p-3">
+                    <h6>Payments</h6>
+                    <h3>₱3,200</h3>
+                </div>
+            </div>
+        </div>
+
+        <div class="row g-4">
+            <!-- Chart -->
+            <div class="col-md-6">
+                <div class="card shadow-sm p-3">
+                    <h6>Appointments Over Time</h6>
+                    <canvas id="userAppointmentsChart" height="200"></canvas>
+                </div>
+            </div>
+
+            <!-- Profile -->
+            <div class="col-md-6">
+                <div class="card shadow-sm p-3">
+                    <h6>My Profile</h6>
+                    <div class="d-flex align-items-center mb-3">
+                        <img src="https://cdn-icons-png.flaticon.com/512/149/149071.png" class="rounded-circle me-3"
+                            width="60" alt="Profile">
+                        <div>
+                            <h5 class="mb-0">Maria Santos</h5>
+                            <p class="text-muted mb-0">maria@email.com</p>
+                        </div>
+                    </div>
+                    <button class="btn btn-outline-primary btn-sm">Edit Profile</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Upcoming Appointments -->
+        <div class="card shadow-sm mt-4">
+            <div class="card-header">
+                <h6 class="mb-0">Upcoming Appointments</h6>
+            </div>
+            <div class="table-responsive">
+                <table class="table table-striped mb-0">
+                    <thead class="table-light">
+                        <tr>
+                            <th>Date</th>
+                            <th>Doctor</th>
+                            <th>Service</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>2025-09-15</td>
+                            <td>Dr. John</td>
+                            <td>Eye Check-up</td>
+                            <td><span class="badge bg-warning">Pending</span></td>
+                        </tr>
+                        <tr>
+                            <td>2025-09-18</td>
+                            <td>Dr. Maria</td>
+                            <td>Prescription Pickup</td>
+                            <td><span class="badge bg-success">Confirmed</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        new Chart(document.getElementById('userAppointmentsChart'), {
+            type: 'bar',
+            data: {
+                labels: ["Jan", "Feb", "Mar", "Apr", "May"],
+                datasets: [{
+                    label: "Appointments",
+                    data: [1, 2, 1, 3, 2],
+                    backgroundColor: "#0d6efd"
+                }]
+            }
+        });
+    </script>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+
+</html>
